@@ -1,0 +1,264 @@
+.enhanced-clipboard {
+  position: relative;
+  height: 100%;
+  background: var(--surface-0);
+  color: var(--text-primary);
+}
+
+.enhanced-clipboard-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text-secondary) 32%, transparent) 1px, transparent 1px);
+}
+
+.enhanced-clipboard-viewport:focus-visible {
+  outline: 1px solid var(--border-subtle);
+  outline-offset: -1px;
+}
+
+.enhanced-clipboard-overview {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 10px;
+  width: min(146px, 38%);
+  max-height: 42%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--surface-1, #1b1b1c);
+  appearance: none;
+  isolation: isolate;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.enhanced-clipboard-overview[data-over-viewport] {
+  cursor: grab;
+}
+
+.enhanced-clipboard-overview[data-dragging] {
+  cursor: grabbing;
+}
+
+.enhanced-clipboard-overview canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  pointer-events: none;
+}
+
+.enhanced-clipboard-overview:focus-visible {
+  outline: 1px solid #858585;
+  outline-offset: 1px;
+}
+
+.enhanced-clipboard-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+.enhanced-clipboard-object {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  border-radius: 5px;
+  cursor: move;
+}
+
+.enhanced-clipboard-object:hover {
+  box-shadow: 0 0 0 2px var(--border-subtle);
+}
+
+.enhanced-clipboard-object[data-selected] {
+  box-shadow: 0 0 0 2px var(--drag-highlight, #858585);
+}
+
+.enhanced-clipboard-resize {
+  position: absolute;
+  display: none;
+  width: var(--resize-handle-size, 16px);
+  height: var(--resize-handle-size, 16px);
+  transform: translate(-50%, -50%);
+}
+
+.enhanced-clipboard-object[data-resizable]:not([data-editing]) > .enhanced-clipboard-resize {
+  display: block;
+}
+
+.enhanced-clipboard-resize::after {
+  content: "";
+  position: absolute;
+  inset: 25%;
+  border: calc(var(--resize-handle-size, 16px) / 16) solid var(--drag-highlight, #858585);
+  background: var(--surface-0);
+}
+
+.enhanced-clipboard-resize[data-resize-corner^="n"] { top: 0; }
+.enhanced-clipboard-resize[data-resize-corner^="s"] { top: 100%; }
+.enhanced-clipboard-resize[data-resize-corner$="w"] { left: 0; }
+.enhanced-clipboard-resize[data-resize-corner$="e"] { left: 100%; }
+.enhanced-clipboard-resize:is([data-resize-corner="nw"], [data-resize-corner="se"]) { cursor: nwse-resize; }
+.enhanced-clipboard-resize:is([data-resize-corner="ne"], [data-resize-corner="sw"]) { cursor: nesw-resize; }
+
+.enhanced-clipboard-viewport[data-panning],
+.enhanced-clipboard-viewport[data-panning] .enhanced-clipboard-object {
+  cursor: grabbing;
+}
+
+.enhanced-clipboard-marquee {
+  position: absolute;
+  z-index: 1;
+  border: 1px dashed var(--drag-highlight, #858585);
+  background: var(--drag-highlight-fill, rgb(128 128 128 / 12%));
+  pointer-events: none;
+}
+
+.enhanced-clipboard-menu {
+  position: absolute;
+  z-index: 2;
+  width: max-content;
+  min-width: min(124px, 100%);
+  max-width: 100%;
+  max-height: 100%;
+  padding: 4px;
+  overflow: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--surface-0);
+  box-shadow: 0 4px 16px #0003;
+}
+
+.enhanced-clipboard-menu button {
+  display: block;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 4px;
+  color: var(--text-primary);
+  text-align: left;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.enhanced-clipboard-menu button:hover,
+.enhanced-clipboard-menu button:focus-visible {
+  background: var(--surface-2);
+}
+
+.enhanced-clipboard-menu button[hidden] {
+  display: none;
+}
+
+.enhanced-clipboard-text {
+  flex: 1 0 auto;
+  max-width: 380px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: inherit;
+  background: var(--surface-0);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.enhanced-clipboard-object[data-resized] > .enhanced-clipboard-text {
+  max-width: none;
+}
+
+.enhanced-clipboard-editor {
+  display: block;
+  flex: none;
+  width: 100%;
+  min-height: 30px;
+  margin: 0;
+  overflow: hidden;
+  resize: none;
+  outline: none;
+  user-select: text;
+  cursor: text;
+}
+
+.enhanced-clipboard-image {
+  display: block;
+  max-width: 480px;
+  max-height: 360px;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.enhanced-clipboard-object[data-resized] > .enhanced-clipboard-image {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+
+.enhanced-clipboard-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  max-width: 80%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  color: var(--text-secondary);
+  text-align: center;
+  font-size: 12px;
+}
+
+.enhanced-clipboard-toolbar {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.enhanced-clipboard-tools {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--surface-0);
+  pointer-events: auto;
+}
+
+.enhanced-clipboard-tools button {
+  min-width: 24px;
+  min-height: 25px;
+  padding: 0 6px;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.enhanced-clipboard-tools button:hover {
+  background: var(--surface-2);
+  color: var(--text-primary);
+}

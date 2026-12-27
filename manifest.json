@@ -1,0 +1,22 @@
+{
+  "id": "canvas",
+  "name": "Canvas",
+  "version": "1.0.0",
+  "author": "Pagella Studio",
+  "repository": "pagella-studio/canvas",
+  "description": "可平移缩放的自由画布，摆放图片与文本片段。",
+  "releaseNotes": "首个开源版本。",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-27",
+      "summary": "首个开源版本",
+      "items": [
+        { "tag": "feat", "text": "支持自由平移缩放、图片与文本卡片摆放、多选操作及右上角小地图导航" },
+        { "tag": "feat", "text": "支持独立窗口与多栏停靠，自动保持视图居中与状态持久化" }
+      ]
+    }
+  ],
+  "main": "main.js",
+  "style": "styles.css"
+}
