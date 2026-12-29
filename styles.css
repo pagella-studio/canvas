@@ -1,7 +1,7 @@
 .enhanced-clipboard {
   position: relative;
   height: 100%;
-  background: var(--surface-0);
+  background: var(--pagella-canvas, var(--surface-0));
   color: var(--text-primary);
 }
 
@@ -12,7 +12,7 @@
   touch-action: none;
   user-select: none;
   cursor: grab;
-  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text-secondary) 32%, transparent) 1px, transparent 1px);
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--pagella-accent, var(--text-secondary)) 28%, transparent) 1px, transparent 1px);
 }
 
 .enhanced-clipboard-viewport:focus-visible {
@@ -31,7 +31,7 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
-  border-radius: 6px;
+  border-radius: var(--pagella-radius-md, 10px);
   background: var(--surface-1, #1b1b1c);
   appearance: none;
   isolation: isolate;
@@ -59,7 +59,7 @@
 }
 
 .enhanced-clipboard-overview:focus-visible {
-  outline: 1px solid #858585;
+  outline: 2px solid var(--pagella-accent, var(--text-secondary));
   outline-offset: 1px;
 }
 
@@ -79,7 +79,7 @@
   display: flex;
   flex-direction: column;
   width: max-content;
-  border-radius: 5px;
+  border-radius: var(--pagella-radius-sm, 7px);
   cursor: move;
 }
 
@@ -88,7 +88,7 @@
 }
 
 .enhanced-clipboard-object[data-selected] {
-  box-shadow: 0 0 0 2px var(--drag-highlight, #858585);
+  box-shadow: 0 0 0 2px var(--pagella-accent, var(--drag-highlight, #858585));
 }
 
 .enhanced-clipboard-resize {
@@ -107,7 +107,7 @@
   content: "";
   position: absolute;
   inset: 25%;
-  border: calc(var(--resize-handle-size, 16px) / 16) solid var(--drag-highlight, #858585);
+  border: calc(var(--resize-handle-size, 16px) / 16) solid var(--pagella-accent, var(--drag-highlight, #858585));
   background: var(--surface-0);
 }
 
@@ -126,8 +126,8 @@
 .enhanced-clipboard-marquee {
   position: absolute;
   z-index: 1;
-  border: 1px dashed var(--drag-highlight, #858585);
-  background: var(--drag-highlight-fill, rgb(128 128 128 / 12%));
+  border: 1px dashed var(--pagella-accent, var(--drag-highlight, #858585));
+  background: color-mix(in srgb, var(--pagella-accent, #858585) 14%, transparent);
   pointer-events: none;
 }
 
@@ -141,7 +141,7 @@
   padding: 4px;
   overflow: auto;
   border: 1px solid var(--border-subtle);
-  border-radius: 6px;
+  border-radius: var(--pagella-radius-md, 10px);
   background: var(--surface-0);
   box-shadow: 0 4px 16px #0003;
 }
@@ -150,7 +150,7 @@
   display: block;
   width: 100%;
   padding: 5px 8px;
-  border-radius: 4px;
+  border-radius: var(--pagella-radius-sm, 7px);
   color: var(--text-primary);
   text-align: left;
   font-size: 12px;
@@ -159,7 +159,7 @@
 
 .enhanced-clipboard-menu button:hover,
 .enhanced-clipboard-menu button:focus-visible {
-  background: var(--surface-2);
+  background: var(--pagella-accent-fill, var(--surface-2));
 }
 
 .enhanced-clipboard-menu button[hidden] {
@@ -242,7 +242,7 @@
   display: flex;
   padding: 2px;
   border: 1px solid var(--border-subtle);
-  border-radius: 6px;
+  border-radius: var(--pagella-radius-md, 10px);
   background: var(--surface-0);
   pointer-events: auto;
 }
@@ -251,7 +251,7 @@
   min-width: 24px;
   min-height: 25px;
   padding: 0 6px;
-  border-radius: 4px;
+  border-radius: var(--pagella-radius-sm, 7px);
   color: var(--text-secondary);
   font-size: 11px;
   white-space: nowrap;
@@ -259,6 +259,6 @@
 }
 
 .enhanced-clipboard-tools button:hover {
-  background: var(--surface-2);
+  background: var(--pagella-accent-fill, var(--surface-2));
   color: var(--text-primary);
 }
