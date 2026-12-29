@@ -157,6 +157,10 @@
   cursor: pointer;
 }
 
+.enhanced-clipboard-menu > button:not([hidden]) ~ button:not([hidden]) {
+  margin-block-start: var(--pagella-list-gap, 2px);
+}
+
 .enhanced-clipboard-menu button:hover,
 .enhanced-clipboard-menu button:focus-visible {
   background: var(--pagella-accent-fill, var(--surface-2));
@@ -240,6 +244,7 @@
 
 .enhanced-clipboard-tools {
   display: flex;
+  gap: var(--pagella-list-gap, 2px);
   padding: 2px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--pagella-radius-md, 10px);
