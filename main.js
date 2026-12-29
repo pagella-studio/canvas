@@ -872,12 +872,15 @@ exports.activate = function (api) {
         hint.hidden = true;
       }
 
+      const fitBtn = button("", "适应全部内容", fit);
+      fitBtn.title = "适应全部内容";
+      fitBtn.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
       const zoomReadout = button("", "重置缩放到 100%", () => zoomAt(1));
       tools.append(
         button("−", "缩小", () => zoomAt(camera.zoom / 1.25)),
         zoomReadout,
         button("+", "放大", () => zoomAt(camera.zoom * 1.25)),
-        button("适应全部", "适应全部内容", fit),
+        fitBtn,
       );
       const menuEdit = button("编辑文字", "编辑文字", () => {
         const entry = menuEntry;

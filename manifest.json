@@ -1,12 +1,21 @@
 {
   "id": "canvas",
   "name": "Canvas",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "Pagella Studio",
   "repository": "pagella-studio/canvas",
   "description": "可平移缩放的自由画布，摆放图片与文本片段。",
-  "releaseNotes": "小地图随宿主主题 Token 实时重绘并对齐默认中性配色，补充右键菜单与工具栏间距。",
+  "releaseNotes": "统一画布底色与小地图/右键菜单样式，将「适应全部」按钮文字改为图标。",
   "changelog": [
+    {
+      "version": "1.1.1",
+      "date": "2026-12-29",
+      "summary": "界面对齐与图标化",
+      "items": [
+        { "tag": "ui", "text": "统一画布底色，调整小地图与右键菜单的背景透明度与阴影" },
+        { "tag": "ui", "text": "将「适应全部」按钮文字改为图标" }
+      ]
+    },
     {
       "version": "1.1.0",
       "date": "2026-12-29",

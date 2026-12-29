@@ -1,7 +1,7 @@
 .enhanced-clipboard {
   position: relative;
   height: 100%;
-  background: var(--pagella-canvas, var(--surface-0));
+  background: var(--surface-0, var(--pagella-canvas));
   color: var(--text-primary);
 }
 
@@ -32,7 +32,9 @@
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   border-radius: var(--pagella-radius-md, 10px);
-  background: var(--surface-1, #f4f4f5);
+  background: color-mix(in oklab, var(--surface-0, #f4f4f5) 88%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--pagella-panel-shadow, none);
   appearance: none;
   isolation: isolate;
   cursor: crosshair;
@@ -41,7 +43,7 @@
 }
 
 .dark .enhanced-clipboard-overview {
-  background: var(--surface-1, #141416);
+  background: color-mix(in oklab, var(--surface-0, #19191b) 88%, transparent);
 }
 
 .enhanced-clipboard-overview[data-over-viewport] {
@@ -146,8 +148,9 @@
   overflow: auto;
   border: 1px solid var(--border-subtle);
   border-radius: var(--pagella-radius-md, 10px);
-  background: var(--surface-0);
-  box-shadow: 0 4px 16px #0003;
+  background: color-mix(in oklab, var(--surface-0) 94%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px #0000002e;
 }
 
 .enhanced-clipboard-menu button {
