@@ -1,12 +1,22 @@
 {
   "id": "canvas",
   "name": "Canvas",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Pagella Studio",
   "repository": "pagella-studio/canvas",
   "description": "可平移缩放的自由画布，摆放图片与文本片段。",
-  "releaseNotes": "首个开源版本。",
+  "releaseNotes": "小地图随宿主主题 Token 实时重绘并对齐默认中性配色，补充右键菜单与工具栏间距。",
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-29",
+      "summary": "主题 Token 适配与界面对齐",
+      "items": [
+        { "tag": "ui", "text": "小地图改由 api.theme.getToken（含 getComputedStyle 回退）读取 --text-muted 与 --pagella-accent 并订阅 theme:change 重绘；回退色值对齐 Pagella 最新默认中性配色" },
+        { "tag": "ui", "text": "为画布右键菜单和选中工具栏的操作项增加间距" },
+        { "tag": "ui", "text": "画布底色、选中状态、小地图和工具栏使用 Pagella 的配色和圆角" }
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-27",
