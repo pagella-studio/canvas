@@ -32,12 +32,16 @@
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   border-radius: var(--pagella-radius-md, 10px);
-  background: var(--surface-1, #1b1b1c);
+  background: var(--surface-1, #fafafa);
   appearance: none;
   isolation: isolate;
   cursor: crosshair;
   touch-action: none;
   user-select: none;
+}
+
+.dark .enhanced-clipboard-overview {
+  background: var(--surface-1, #1b1b1c);
 }
 
 .enhanced-clipboard-overview[data-over-viewport] {

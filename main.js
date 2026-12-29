@@ -21,7 +21,7 @@ async function asPng(file) {
   }
 }
 
-function createOverview(viewport, nodes, camera, onNavigate, onViewportResize) {
+function createOverview(viewport, nodes, camera, onNavigate, onViewportResize, readThemeToken) {
   // A role=button container avoids native button painting quirks in WebView2:
   // the overview must always show its own canvas surface in every host group.
   const control = element("div", "enhanced-clipboard-overview");
@@ -163,7 +163,20 @@ function createOverview(viewport, nodes, camera, onNavigate, onViewportResize) {
     }
     const { x, y, scale } = projection;
 
-    context.fillStyle = "#909097";
+    const doc = control.ownerDocument || document;
+    const token = (name, fallback) => {
+      try {
+        const value = readThemeToken?.(name, doc);
+        if (value) return value;
+        const computed = getComputedStyle(doc.documentElement).getPropertyValue(name).trim();
+        if (computed) return computed;
+      } catch {}
+      return fallback;
+    };
+    const itemColor = token("--text-muted", "#909097");
+    const accentColor = token("--pagella-accent", token("--drag-highlight", "#858585"));
+
+    context.fillStyle = itemColor;
     for (const item of objects) {
       context.fillRect(x + item.x * scale, y + item.y * scale, Math.max(2, item.width * scale), Math.max(2, item.height * scale));
     }
@@ -173,9 +186,12 @@ function createOverview(viewport, nodes, camera, onNavigate, onViewportResize) {
       Math.max(2, view.width * scale),
       Math.max(2, view.height * scale),
     ];
-    context.fillStyle = "rgba(128, 128, 128, 0.12)";
+    context.save();
+    context.globalAlpha = 0.14;
+    context.fillStyle = accentColor;
     context.fillRect(...rect);
-    context.strokeStyle = "#858585";
+    context.restore();
+    context.strokeStyle = accentColor;
     context.setLineDash([3, 2]);
     context.strokeRect(...rect);
     if (animation) refresh();
@@ -389,6 +405,13 @@ exports.activate = function (api) {
       let pastePoint;
       let drag;
       let spaceDown = false;
+      const readThemeToken = (name, doc) => {
+        if (doc === document && typeof api.theme?.getToken === "function") {
+          const v = api.theme.getToken(name);
+          if (v) return v;
+        }
+        return "";
+      };
       const overview = createOverview(viewport, nodes, camera, (x, y) => {
         camera.x = viewport.clientWidth / 2 - x * camera.zoom;
         camera.y = viewport.clientHeight / 2 - y * camera.zoom;
@@ -400,7 +423,10 @@ exports.activate = function (api) {
         camera.x += (next.width - previous.width) / 2;
         camera.y += (next.height - previous.height) / 2;
         refreshCamera();
-      });
+      }, readThemeToken);
+      const offTheme = typeof api.on === "function"
+        ? api.on("theme:change", () => overview.refresh())
+        : null;
 
       function button(label, title, action) {
         const control = element("button", "", label);
@@ -896,6 +922,7 @@ exports.activate = function (api) {
       hint.hidden = entries.length > 0;
       refreshCamera();
       return () => {
+        if (typeof offTheme === "function") offTheme();
         finishEdit(true);
         overview.dispose();
         viewport.removeEventListener("paste", paste);
