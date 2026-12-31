@@ -15,6 +15,8 @@ Pan-and-zoom board extension for Pagella.
 ## Features
 
 - Pan, zoom, multi-select (`Ctrl+Click` or right-drag marquee), and resize items.
+- Insert rectangle, triangle, and circle shapes from the toolbar; edit their text, connect anchor nodes with arrows, and adjust fill, border, and layer order.
+- Copy and paste shapes with `Ctrl+C` / `Ctrl+V`, and undo canvas edits with `Ctrl+Z`.
 - Paste or drop images and edit text cards in place.
 - Corner minimap for navigating large boards.
 - Works across split panes and detached windows with persistent state.
